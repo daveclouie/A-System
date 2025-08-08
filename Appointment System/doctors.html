@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - MediCare Clinic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare Clinic</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="doctors.html" class="nav-link active">Doctors</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Medical Experts</h1>
+            <p>Meet our team of experienced healthcare professionals dedicated to your well-being</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <button class="filter-btn active" data-specialty="all">All Specialties</button>
+                <button class="filter-btn" data-specialty="cardiology">Cardiology</button>
+                <button class="filter-btn" data-specialty="dermatology">Dermatology</button>
+                <button class="filter-btn" data-specialty="pediatrics">Pediatrics</button>
+                <button class="filter-btn" data-specialty="orthopedics">Orthopedics</button>
+                <button class="filter-btn" data-specialty="neurology">Neurology</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Grid -->
+    <section class="doctors-section">
+        <div class="container">
+            <div class="doctors-grid">
+                <!-- Dr. Sarah Smith -->
+                <div class="doctor-card" data-specialty="cardiology">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Sarah Smith">
+                        <div class="doctor-status available">Available</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Smith</h3>
+                        <p class="specialty">Cardiology</p>
+                        <p class="experience">15+ years experience</p>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Harvard Medical School</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Board Certified Cardiologist</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.9/5 Rating (127 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="available-times">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">Mon-Fri: 9:00 AM - 5:00 PM</span>
+                                <span class="time-slot">Sat: 9:00 AM - 1:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary book-btn" data-doctor="dr-smith">Book Appointment</button>
+                            <button class="btn btn-secondary view-profile-btn" data-doctor="dr-smith">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Michael Johnson -->
+                <div class="doctor-card" data-specialty="dermatology">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Michael Johnson">
+                        <div class="doctor-status available">Available</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Johnson</h3>
+                        <p class="specialty">Dermatology</p>
+                        <p class="experience">12+ years experience</p>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Johns Hopkins University</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Board Certified Dermatologist</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.8/5 Rating (89 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="available-times">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">Tue-Thu: 10:00 AM - 6:00 PM</span>
+                                <span class="time-slot">Fri-Sat: 9:00 AM - 3:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary book-btn" data-doctor="dr-johnson">Book Appointment</button>
+                            <button class="btn btn-secondary view-profile-btn" data-doctor="dr-johnson">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Emily Williams -->
+                <div class="doctor-card" data-specialty="pediatrics">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1594824804732-ca8db7531fae?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Emily Williams">
+                        <div class="doctor-status available">Available</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Emily Williams</h3>
+                        <p class="specialty">Pediatrics</p>
+                        <p class="experience">10+ years experience</p>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Stanford University</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Board Certified Pediatrician</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.9/5 Rating (156 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="available-times">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">Mon-Wed: 8:00 AM - 4:00 PM</span>
+                                <span class="time-slot">Thu-Fri: 9:00 AM - 5:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary book-btn" data-doctor="dr-williams">Book Appointment</button>
+                            <button class="btn btn-secondary view-profile-btn" data-doctor="dr-williams">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. David Brown -->
+                <div class="doctor-card" data-specialty="orthopedics">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. David Brown">
+                        <div class="doctor-status busy">Busy</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. David Brown</h3>
+                        <p class="specialty">Orthopedics</p>
+                        <p class="experience">18+ years experience</p>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Mayo Clinic</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Board Certified Orthopedic Surgeon</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.7/5 Rating (203 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="available-times">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">Mon-Tue: 7:00 AM - 3:00 PM</span>
+                                <span class="time-slot">Wed-Thu: 1:00 PM - 7:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary book-btn" data-doctor="dr-brown">Book Appointment</button>
+                            <button class="btn btn-secondary view-profile-btn" data-doctor="dr-brown">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Lisa Davis -->
+                <div class="doctor-card" data-specialty="neurology">
+                    <div class="doctor-image">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Lisa Davis">
+                        <div class="doctor-status available">Available</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Lisa Davis</h3>
+                        <p class="specialty">Neurology</p>
+                        <p class="experience">14+ years experience</p>
+                        <div class="doctor-details">
+                            <div class="detail-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>UCLA Medical School</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Board Certified Neurologist</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.8/5 Rating (94 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="available-times">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <span class="time-slot">Mon-Fri: 9:00 AM - 4:00 PM</span>
+                                <span class="time-slot">Sat: 10:00 AM - 2:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary book-btn" data-doctor="dr-davis">Book Appointment</button>
+                            <button class="btn btn-secondary view-profile-btn" data-doctor="dr-davis">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="selected-doctor-info">
+                    <img id="modalDoctorImage" src="" alt="">
+                    <div>
+                        <h4 id="modalDoctorName"></h4>
+                        <p id="modalDoctorSpecialty"></p>
+                    </div>
+                </div>
+                <form id="quickBookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modalFirstName">First Name</label>
+                            <input type="text" id="modalFirstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modalLastName">Last Name</label>
+                            <input type="text" id="modalLastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modalEmail">Email</label>
+                            <input type="email" id="modalEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modalPhone">Phone</label>
+                            <input type="tel" id="modalPhone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modalDate">Preferred Date</label>
+                            <input type="date" id="modalDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modalTime">Preferred Time</label>
+                            <select id="modalTime" name="time" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalReason">Reason for Visit</label>
+                        <textarea id="modalReason" name="reason" rows="3" placeholder="Brief description of your symptoms or reason for visit"></textarea>
+                    </div>
+                    <input type="hidden" id="modalDoctorId" name="doctor">
+                    <input type="hidden" id="modalSpecialty" name="specialty">
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Book Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>MediCare Clinic</span>
+                    </div>
+                    <p>Providing quality healthcare services with compassion and excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Outpatient Services</a></li>
+                        <li><a href="#">Diagnostic Services</a></li>
+                        <li><a href="#">Preventive Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediCare Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="doctors.js"></script>
+</body>
+</html>

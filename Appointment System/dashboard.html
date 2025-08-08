@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MediCare Clinic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare Clinic</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li class="user-menu">
+                    <div class="user-dropdown">
+                        <button class="user-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">John Doe</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-welcome">
+                <h1>Welcome back, <span id="dashboardUserName">John</span>!</h1>
+                <p>Here's an overview of your healthcare journey</p>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="stat-info">
+                        <h3 id="upcomingCount">2</h3>
+                        <p>Upcoming Appointments</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-medical"></i>
+                    <div class="stat-info">
+                        <h3 id="recordsCount">8</h3>
+                        <p>Medical Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                    <div class="stat-info">
+                        <h3 id="prescriptionsCount">3</h3>
+                        <p>Active Prescriptions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Upcoming Appointments -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h2>
+                        <a href="#" class="btn btn-secondary btn-sm" onclick="showBookingModal()">Book New</a>
+                    </div>
+                    <div class="card-content">
+                        <div id="upcomingAppointments" class="appointments-list">
+                            <!-- Appointments will be loaded dynamically -->
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" onclick="showAllAppointments()">View All Appointments</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Medical Records -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-file-medical-alt"></i> Recent Medical Records</h2>
+                        <a href="#" class="btn btn-secondary btn-sm" onclick="showAllRecords()">View All</a>
+                    </div>
+                    <div class="card-content">
+                        <div id="recentRecords" class="records-list">
+                            <!-- Records will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Summary -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-heartbeat"></i> Health Summary</h2>
+                        <a href="#" class="btn btn-secondary btn-sm" onclick="updateHealthData()">Update</a>
+                    </div>
+                    <div class="card-content">
+                        <div class="health-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Blood Pressure</span>
+                                <span class="metric-value">120/80 mmHg</span>
+                                <span class="metric-status normal">Normal</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Heart Rate</span>
+                                <span class="metric-value">72 bpm</span>
+                                <span class="metric-status normal">Normal</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Weight</span>
+                                <span class="metric-value">70 kg</span>
+                                <span class="metric-status normal">Stable</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">BMI</span>
+                                <span class="metric-value">22.5</span>
+                                <span class="metric-status normal">Normal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-envelope"></i> Messages</h2>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="card-content">
+                        <div id="messagesList" class="messages-list">
+                            <!-- Messages will be loaded dynamically -->
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" onclick="showAllMessages()">View All Messages</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prescriptions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-pills"></i> Current Prescriptions</h2>
+                        <a href="#" class="btn btn-secondary btn-sm" onclick="showAllPrescriptions()">View All</a>
+                    </div>
+                    <div class="card-content">
+                        <div id="prescriptionsList" class="prescriptions-list">
+                            <!-- Prescriptions will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Tips -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-lightbulb"></i> Health Tips</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="health-tips">
+                            <div class="tip-item">
+                                <i class="fas fa-water"></i>
+                                <div>
+                                    <h4>Stay Hydrated</h4>
+                                    <p>Drink at least 8 glasses of water daily for optimal health.</p>
+                                </div>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-running"></i>
+                                <div>
+                                    <h4>Regular Exercise</h4>
+                                    <p>Aim for 30 minutes of moderate exercise 5 days a week.</p>
+                                </div>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-moon"></i>
+                                <div>
+                                    <h4>Quality Sleep</h4>
+                                    <p>Get 7-9 hours of quality sleep each night for better health.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Details Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Appointment Details</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="appointmentDetails">
+                    <!-- Appointment details will be loaded here -->
+                </div>
+                <div class="appointment-actions">
+                    <button class="btn btn-primary" onclick="rescheduleAppointment()">Reschedule</button>
+                    <button class="btn btn-secondary" onclick="cancelAppointment()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reschedule Modal -->
+    <div id="rescheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reschedule Appointment</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="rescheduleForm">
+                    <div class="form-group">
+                        <label for="newDate">New Date</label>
+                        <input type="date" id="newDate" name="newDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newTime">New Time</label>
+                        <select id="newTime" name="newTime" required>
+                            <option value="">Select time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rescheduleReason">Reason for Rescheduling</label>
+                        <textarea id="rescheduleReason" name="reason" rows="3" placeholder="Optional"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Reschedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>MediCare Clinic</span>
+                    </div>
+                    <p>Providing quality healthcare services with compassion and excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Patient Portal</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="#" onclick="showAllAppointments()">Appointments</a></li>
+                        <li><a href="#" onclick="showAllRecords()">Medical Records</a></li>
+                        <li><a href="#" onclick="showAllMessages()">Messages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediCare Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
